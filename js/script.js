@@ -9,5 +9,10 @@ for (let xCount = 0; xCount < GRID_DIMENSION; xCount++){
         gridSquare.classList.add("gridSquare");
         gridSquare.style.border = "1px solid black";
         gridContainer.appendChild(gridSquare);
+        gridSquare.addEventListener("mouseover",darkenSquare);
     }
+}
+
+function darkenSquare(event){
+    event.target.style.backgroundColor = "black";
 }
