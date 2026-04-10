@@ -1,0 +1,19 @@
+html {
+  box-sizing: border-box;
+}
+
+*, *:before, *:after {
+  box-sizing: inherit;
+  }
+
+#gridContainer {
+    display: flex;
+    flex-wrap: wrap;
+    height: 512px;
+    width: 512px;
+}
+
+.gridSquare {
+    height: 32px;
+    width: 32px;
+}
