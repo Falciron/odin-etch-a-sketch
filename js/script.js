@@ -12,6 +12,15 @@ generateGrid(DEFAULT_GRID_ROWS);
 newGridButton.addEventListener("click", resetGrid);
 editButton.addEventListener("click", toggleEditing);
 
+const body = $("body");
+body.addEventListener("keydown", (event) => {
+    // Detect the key combination Ctrl + Space.
+    if (event.ctrlKey && event.key === " "){
+        event.preventDefault();
+        toggleEditing();
+    }
+});
+    
 function generateGrid(gridRows) {
     // Ensures that users don't scuff their design during/after generation.
     disableEditing();
@@ -27,6 +36,8 @@ function generateGrid(gridRows) {
             const gridSquare = document.createElement("div");
             gridSquare.setAttribute("id", `gridSquare-${rowCount}-${colCount}`);
             gridSquare.classList.add("gridSquare");
+            gridSquare.style.backgroundColor = `rgb(${randColorIntensity()},${randColorIntensity()},${randColorIntensity()})`;
+            gridSquare.style.opacity = 0;
             gridRow.appendChild(gridSquare);
         }
 
@@ -34,9 +45,13 @@ function generateGrid(gridRows) {
     }
 }
 
+function randColorIntensity() {
+    return Math.floor(Math.random()*255);
+}
+
 function darkenSquare(event) {
     if (event.target.id.startsWith("gridSquare")) {
-        event.target.style.backgroundColor = "black";
+        event.target.style.opacity = +event.target.style.opacity + 0.1;
     }
 }
 
