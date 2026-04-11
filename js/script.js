@@ -1,34 +1,32 @@
 const GRID_CONTAINER_SIZE = 640;
 const DEFAULT_GRID_ROWS = 16;
 
-const $ = document.querySelector.bind(document)
-const $$ = document.querySelectorAll.bind(document)
+const $ = document.querySelector.bind(document);
 
-const gridContainer = $("#gridContainer");
-const newGridButton = $("#newGridButton");
 const editButton = $('#editButton');
+const gridContainer = $("#gridContainer");
 
 generateGrid(DEFAULT_GRID_ROWS);
-newGridButton.addEventListener("click", resetGrid);
+
+$("#newGridButton").addEventListener("click", resetGrid);
 editButton.addEventListener("click", toggleEditing);
 
-const body = $("body");
-body.addEventListener("keydown", (event) => {
+$("body").addEventListener("keydown", (event) => {
     // Only respond to new key combinations, not continually pressed combinations.
     if (event.repeat) return;
 
     // React to the key combination Ctrl + Space.
-    if (event.ctrlKey && event.key === " "){
+    if (event.ctrlKey && event.key === " ") {
         event.preventDefault();
         toggleEditing();
     }
 });
-    
+
 function generateGrid(gridRows) {
-    // Ensures that users don't scuff their design during/after generation.
+    // Ensure that users don't scuff their design during/right after generation.
     disableEditing();
 
-    // Removes all squares from the grid, if any are already present.
+    // Remove all squares from the grid, if any are already present.
     gridContainer.textContent = "";
 
     for (let rowCount = 0; rowCount < gridRows; rowCount++) {
@@ -49,7 +47,7 @@ function generateGrid(gridRows) {
 }
 
 function randColorIntensity() {
-    return Math.floor(Math.random()*255);
+    return Math.floor(Math.random() * 255);
 }
 
 function darkenSquare(event) {
@@ -62,7 +60,9 @@ function resetGrid(event) {
     event.preventDefault();
     const promptAnswer = prompt("Please enter your desired (positive integer) number of squares for the grid width and length, from 1 - 100.");
 
-    if (!Number.isInteger(+promptAnswer)) {
+    if (promptAnswer === null){
+        return;
+    } else if (!Number.isInteger(+promptAnswer)) {
         alert("The value you entered was not an integer. Please try again.");
     } else if (promptAnswer < 1 || promptAnswer > 100) {
         alert("You entered a value outside of 1-100. Please try again.");
