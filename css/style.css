@@ -45,8 +45,18 @@ button {
 
 #gridContainer {
     display: flex;
+    flex-direction: column;
     flex-wrap: wrap;
     height: 650px;
     width: 650px;
     border: 5px groove gold;
+}
+
+.gridRow {
+    flex: 1 1 0;
+    display: flex;
+}
+
+.gridSquare {
+    flex: 1 1 0;
 }

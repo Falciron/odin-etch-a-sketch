@@ -19,18 +19,18 @@ function generateGrid(gridRows) {
     // Removes all squares from the grid, if any are already present.
     gridContainer.textContent = "";
 
-    const squarePixelDimension = GRID_CONTAINER_SIZE / gridRows + "px";
+    for (let rowCount = 0; rowCount < gridRows; rowCount++) {
+        const gridRow = document.createElement("div");
+        gridRow.classList.add("gridRow");
 
-    for (let xCount = 0; xCount < gridRows; xCount++) {
-        for (let yCount = 0; yCount < gridRows; yCount++) {
+        for (let colCount = 0; colCount < gridRows; colCount++) {
             const gridSquare = document.createElement("div");
-            gridSquare.setAttribute("id", `gridSquare-${xCount}-${yCount}`);
+            gridSquare.setAttribute("id", `gridSquare-${rowCount}-${colCount}`);
             gridSquare.classList.add("gridSquare");
-            gridSquare.style.border = "1px solid black";
-            gridSquare.style.height = squarePixelDimension;
-            gridSquare.style.width = squarePixelDimension;
-            gridContainer.appendChild(gridSquare);
+            gridRow.appendChild(gridSquare);
         }
+
+        gridContainer.appendChild(gridRow);
     }
 }
 
