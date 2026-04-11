@@ -10,7 +10,7 @@ const editButton = $('#editButton');
 
 generateGrid(DEFAULT_GRID_ROWS);
 newGridButton.addEventListener("click", resetGrid);
-editButton.addEventListener("click",toggleEditing);
+editButton.addEventListener("click", toggleEditing);
 
 function generateGrid(gridRows) {
     // Ensures that users don't scuff their design during/after generation.
@@ -24,6 +24,7 @@ function generateGrid(gridRows) {
     for (let xCount = 0; xCount < gridRows; xCount++) {
         for (let yCount = 0; yCount < gridRows; yCount++) {
             const gridSquare = document.createElement("div");
+            gridSquare.setAttribute("id", `gridSquare-${xCount}-${yCount}`);
             gridSquare.classList.add("gridSquare");
             gridSquare.style.border = "1px solid black";
             gridSquare.style.height = squarePixelDimension;
@@ -34,7 +35,9 @@ function generateGrid(gridRows) {
 }
 
 function darkenSquare(event) {
-    event.target.style.backgroundColor = "black";
+    if (event.target.id.startsWith("gridSquare")) {
+        event.target.style.backgroundColor = "black";
+    }
 }
 
 function resetGrid(event) {
@@ -50,23 +53,23 @@ function resetGrid(event) {
     }
 }
 
-function toggleEditing(){
-    if(editButton.classList.contains("editingOff")){
+function toggleEditing() {
+    if (editButton.classList.contains("editingOff")) {
         enableEditing();
     } else {
         disableEditing();
     }
 }
 
-function disableEditing(){
-    $$(".gridSquare").forEach((gridSquare) => gridSquare.removeEventListener("mouseover", darkenSquare));
+function disableEditing() {
+    gridContainer.removeEventListener("mouseover", darkenSquare);
     editButton.textContent = "Editing: Disabled";
     editButton.classList.remove("editingOn");
     editButton.classList.add("editingOff");
 }
 
-function enableEditing(){
-    $$(".gridSquare").forEach((gridSquare) => gridSquare.addEventListener("mouseover", darkenSquare));
+function enableEditing() {
+    gridContainer.addEventListener("mouseover", darkenSquare);
     editButton.textContent = "Editing: Enabled";
     editButton.classList.add("editingOn");
     editButton.classList.remove("editingOff");
