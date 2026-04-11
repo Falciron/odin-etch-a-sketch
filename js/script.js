@@ -14,7 +14,10 @@ editButton.addEventListener("click", toggleEditing);
 
 const body = $("body");
 body.addEventListener("keydown", (event) => {
-    // Detect the key combination Ctrl + Space.
+    // Only respond to new key combinations, not continually pressed combinations.
+    if (event.repeat) return;
+
+    // React to the key combination Ctrl + Space.
     if (event.ctrlKey && event.key === " "){
         event.preventDefault();
         toggleEditing();
@@ -57,7 +60,7 @@ function darkenSquare(event) {
 
 function resetGrid(event) {
     event.preventDefault();
-    const promptAnswer = prompt("Please type in a (positive integer) number of squares, from 1 - 100.");
+    const promptAnswer = prompt("Please enter your desired (positive integer) number of squares for the grid width and length, from 1 - 100.");
 
     if (!Number.isInteger(+promptAnswer)) {
         alert("The value you entered was not an integer. Please try again.");
