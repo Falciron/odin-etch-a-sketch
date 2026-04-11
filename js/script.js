@@ -6,11 +6,16 @@ const $$ = document.querySelectorAll.bind(document)
 
 const gridContainer = $("#gridContainer");
 const newGridButton = $("#newGridButton");
+const editButton = $('#editButton');
 
 generateGrid(DEFAULT_GRID_ROWS);
 newGridButton.addEventListener("click", resetGrid);
+editButton.addEventListener("click",toggleEditing);
 
 function generateGrid(gridRows) {
+    // Ensures that users don't scuff their design during/after generation.
+    disableEditing();
+
     // Removes all squares from the grid, if any are already present.
     gridContainer.textContent = "";
 
@@ -19,11 +24,11 @@ function generateGrid(gridRows) {
     for (let xCount = 0; xCount < gridRows; xCount++) {
         for (let yCount = 0; yCount < gridRows; yCount++) {
             const gridSquare = document.createElement("div");
+            gridSquare.classList.add("gridSquare");
             gridSquare.style.border = "1px solid black";
             gridSquare.style.height = squarePixelDimension;
             gridSquare.style.width = squarePixelDimension;
             gridContainer.appendChild(gridSquare);
-            gridSquare.addEventListener("mouseover", darkenSquare);
         }
     }
 }
@@ -34,7 +39,7 @@ function darkenSquare(event) {
 
 function resetGrid(event) {
     event.preventDefault();
-    const promptAnswer = prompt("Please type in a (positive integer) number of squares, from 1 - 100, make sure your mouse is outside of the grid, then press enter. (These extra steps help to avoid unintentional drawing.)");
+    const promptAnswer = prompt("Please type in a (positive integer) number of squares, from 1 - 100.");
 
     if (!Number.isInteger(+promptAnswer)) {
         alert("The value you entered was not an integer. Please try again.");
@@ -43,4 +48,26 @@ function resetGrid(event) {
     } else {
         generateGrid(+promptAnswer);
     }
+}
+
+function toggleEditing(){
+    if(editButton.classList.contains("editingOff")){
+        enableEditing();
+    } else {
+        disableEditing();
+    }
+}
+
+function disableEditing(){
+    $$(".gridSquare").forEach((gridSquare) => gridSquare.removeEventListener("mouseover", darkenSquare));
+    editButton.textContent = "Editing: Disabled";
+    editButton.classList.remove("editingOn");
+    editButton.classList.add("editingOff");
+}
+
+function enableEditing(){
+    $$(".gridSquare").forEach((gridSquare) => gridSquare.addEventListener("mouseover", darkenSquare));
+    editButton.textContent = "Editing: Enabled";
+    editButton.classList.add("editingOn");
+    editButton.classList.remove("editingOff");
 }
